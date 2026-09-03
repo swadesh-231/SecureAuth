@@ -16,15 +16,12 @@ public record CustomUserDetails(User user) implements UserDetails {
                 .map(role -> new SimpleGrantedAuthority(role.getName()))
                 .toList();
     }
-
     @Override
     public String getPassword() {
         return user.getPassword();
     }
-
     @Override
     public @NonNull String getUsername() {
         return user.getUsername();
     }
-
 }
